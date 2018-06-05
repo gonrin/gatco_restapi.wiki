@@ -86,7 +86,7 @@ def post_postprocess(request=None, result=None, Model=None, headers={}, **kw):
     pass
 ```
 
-** PUT (or PATCH)** 
+**PUT (or PATCH)** 
 
 for a single instance:
 ```
@@ -125,7 +125,7 @@ def put_many_postprocess(request=None, query=None, result=None,
     pass
 ```
 
-** DELETE ** 
+**DELETE** 
 for a single instance:
 ```
 def delete_single_preprocess(request=None, instance_id=None, Model=None, **kw):
