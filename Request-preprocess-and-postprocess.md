@@ -2,7 +2,7 @@ To apply a function to the request parameters and/or body before the request is 
 
 Since GET and PATCH (and PUT) requests can be made not only on individual instances of the model but also the entire collection of instances, you must separately specify which functions to apply in the individual case and which to apply in the collection case. For example:
 
-Those preprocess and postprocess that accept dictionaries as parameters can (and should) modify their arguments in-place. That means the changes made to, for example, the result dictionary will be seen by the Gatco-ResAPI view functions and ultimately returned to the client.
+Those preprocess and postprocess that accept dictionaries as parameters can (and should) modify their arguments in-place. That means the changes made to, for example, the result dictionary will be seen by the Gatco-RestAPI view functions and ultimately returned to the client.
 
 The arguments to the preprocess and postprocess functions will be provided as keyword arguments, so you should always add **kw as the final argument when defining a preprocess or postprocess function. This way, you can specify only the keyword arguments you need when defining your functions. Furthermore, if a new version of Gatco-RestAPI changes the API, you can update Gatco-RestAPI without breaking your code.
 
