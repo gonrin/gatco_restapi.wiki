@@ -37,3 +37,25 @@ class Computer(db.Model):
 db.create_all()
 
 ```
+
+Second, instantiate a gatco_restapi.APIManager object with the Gatco and SQLAlchemy objects:
+```
+from import gatco_restapi import APIManager
+manager = APIManager(app, sqlalchemy_db=db)
+```
+Third, create api endpoint:
+
+```
+
+
+apimanager.create_api(Person,
+                      methods=['GET', 'POST', 'DELETE', 'PUT'],
+                      url_prefix='/api/v1',
+                      preprocess=dict(GET_SINGLE=[pre_get_single_func], GET_MANY=[pre_get_many_func], POST=[pre_post_func], PUT_SINGLE=[pre_put_func]),
+                      postprocess= dict(GET_MANY=[post_get_many_func]),
+                      exclude_columns = ['name'],
+                      collection_name='person'
+                      )
+
+manager.create_api(Computer)
+```
