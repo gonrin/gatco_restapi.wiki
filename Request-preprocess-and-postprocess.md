@@ -38,15 +38,48 @@ As introduced in the above example, the dictionary keys for the preprocess and p
 - 'DELETE_SINGLE' for requests to delete an instance of the model.
 - 'DELETE_MANY' for requests to delete multiple instances of the model.
 
+**GET**
+```
+def get_single_preprocess(request=None, instance_id=None, Model=None, **kw):
+    """Accepts a single argument, `instance_id`, the primary key of the
+    instance of the model to get.
+
+    """
+    pass
+
+def get_single_postprocess(request=None, result=None, Model=None, headers={}, **kw):
+    """Accepts 'result' argument which is the dictionary of fields to set on the new instance of the model.
+    'Model' argument which is the model class.
+    'headers' dictionary which is set to the response
+    """
+    pass
+```
+and for the collection:
+```
+def get_many_preprocessor(request=None, search_params=None, Model=None, **kw):
+    """Accepts argument, `search_params`, which is a dictionary containing the search parameters for the request.
+    """
+    pass
+
+def get_many_postprocessor(request=None, result=None, search_params=None, Model=None, headers=headers, **kw):
+    """Accepts argument `result` which is the dictionary
+    representation of the JSON response which will be returned to the
+    client
+    `search_params` which is a dictionary containing the search parameters for the request.
+    """
+    pass
+```
+
+
 **POST**
 ```
-def post_preprocess(request, data=None, Model=None, **kw):
+def post_preprocess(request=None, data=None, Model=None, **kw):
     """Accepts 'data' argument which is the dictionary of fields to set on the new instance of the model.
     Accepts 'Model' argument which is the model class.
     """
     pass
 
-def post_postprocess(request, result=None, Model=None, headers={}, **kw):
+def post_postprocess(request=None, result=None, Model=None, headers={}, **kw):
     """Accepts 'result' argument which is the dictionary of fields to set on the new instance of the model.
     Accepts 'Model' argument which is the model class.
     """
