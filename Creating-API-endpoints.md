@@ -63,3 +63,8 @@ manager.create_api(Person,
 
 manager.create_api(Computer)
 ```
+
+Forth, start the Gatco loop
+```
+app.run(host="0.0.0.0", port=8000)
+```
