@@ -56,12 +56,12 @@ def get_single_postprocess(request=None, result=None, Model=None, headers={}, **
 ```
 and for the collection:
 ```
-def get_many_preprocessor(request=None, search_params=None, Model=None, **kw):
+def get_many_preprocess(request=None, search_params=None, Model=None, **kw):
     """Accepts argument, `search_params`, which is a dictionary containing the search parameters for the request.
     """
     pass
 
-def get_many_postprocessor(request=None, result=None, search_params=None, Model=None, headers=headers, **kw):
+def get_many_postprocess(request=None, result=None, search_params=None, Model=None, headers=headers, **kw):
     """Accepts argument `result` which is the dictionary
     representation of the JSON response which will be returned to the
     client
@@ -82,6 +82,79 @@ def post_preprocess(request=None, data=None, Model=None, **kw):
 def post_postprocess(request=None, result=None, Model=None, headers={}, **kw):
     """Accepts 'result' argument which is the dictionary of fields to set on the new instance of the model.
     Accepts 'Model' argument which is the model class.
+    """
+    pass
+```
+
+** PUT (or PATCH)** 
+
+for a single instance:
+```
+def put_single_preprocess(request=None, instance_id=None, data=None, Model=None, **kw):
+    """Accepts argument `instance_id`, the primary key of the instance of the model to patch.
+   'data', the dictionary of fieldsto change on the instance.
+    """
+    pass
+
+def put_single_postprocess(request=None, result=None, Model=None, headers=headers, **kw):
+    """Accepts argument, `result`, which is the dictionary representation of the requested instance of the model.
+    """
+    pass
+```
+
+and for the collection:
+```
+def put_many_preprocess(request=None, search_params=None, data=None, Model=None, **kw):
+    """Accepts arguments: 'search_params', which is a dictionary
+    containing the search parameters for the request, and 'data', which
+    is a dictionary representing the fields to change on the matching
+    instances and the values to which they will be set.
+
+    """
+    pass
+
+def put_many_postprocess(request=None, query=None, result=None,
+                              search_params=None, Model=None, headers={},
+                             **kw):
+    """Accepts arguments: 'query', which is the SQLAlchemy query
+    which was inferred from the search parameters in the query string,
+    'data', which is the dictionary representation of the JSON response
+    which will be returned to the client, and 'search_params', which is a
+    dictionary containing the search parameters for the request.
+    """
+    pass
+```
+
+** DELETE ** 
+for a single instance:
+```
+def delete_single_preprocess(request=None, instance_id=None, Model=None, **kw):
+    """Accepts argument, `instance_id`, which is the primary key of the instance which will be deleted.
+    """
+    pass
+
+def delete_postprocess(request=None, was_deleted=None, Model=None, headers=headers, **kw):
+    """Accepts argument, `was_deleted`, which represents whether the instance has been deleted.
+    """
+    pass
+```
+
+and for the collection:
+```
+def delete_many_preprocess(request=None, search_params=None, Model=None, **kw):
+    """Accepts argument, `search_params`, which is a dictionary
+    containing the search parameters for the request.
+
+    """
+    pass
+
+def delete_many_postprocess(request=None, result=None, search_params=None, Model=None, headers={}, **kw):
+    """Accepts arguments: `result`, which is the dictionary
+    representation of which is the dictionary representation of the JSON
+    response which will be returned to the client, and `search_params`,
+    which is a dictionary containing the search parameters for the
+    request.
+
     """
     pass
 ```
