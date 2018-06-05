@@ -126,6 +126,7 @@ def put_many_postprocess(request=None, query=None, result=None,
 ```
 
 **DELETE** 
+
 for a single instance:
 ```
 def delete_single_preprocess(request=None, instance_id=None, Model=None, **kw):
@@ -157,4 +158,19 @@ def delete_many_postprocess(request=None, result=None, search_params=None, Model
 
     """
     pass
+```
+
+**Return reponse directly:**
+
+In order to halt the preprocessing or postprocessing and return an response directly to the client, your return preprocess or postprocess functions a instance of HTTPResponse Class.
+
+```
+def auth_func(request=None, **kw):
+    return json(None)
+```
+
+**Set custom header to response:**
+```
+def auth_func(request=None, headers={}, **kw):
+    headers['X-USERT-TOKE'] = 'token_string'
 ```
