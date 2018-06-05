@@ -175,6 +175,6 @@ def auth_func(request=None, **kw):
 
 **Set custom header to response:**
 ```
-def auth_func(request=None, headers={}, **kw):
+def postprocess_func(request=None, headers={}, **kw):
     headers['X-USERT-TOKE'] = 'token_string'
 ```
