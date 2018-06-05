@@ -46,14 +46,18 @@ manager = APIManager(app, sqlalchemy_db=db)
 Third, create api endpoint:
 
 ```
-
-
-apimanager.create_api(Person,
+manager.create_api(Person,
                       methods=['GET', 'POST', 'DELETE', 'PUT'],
                       url_prefix='/api/v1',
-                      preprocess=dict(GET_SINGLE=[pre_get_single_func], GET_MANY=[pre_get_many_func], POST=[pre_post_func], PUT_SINGLE=[pre_put_func]),
+                      preprocess={
+                                     "GET_SINGLE": [pre_get_single_func],
+                                     "GET_MANY": [pre_get_many_func], 
+                                     "POST": [pre_post_func], 
+                                     "PUT_SINGLE": [pre_put_func]
+                      },
                       postprocess= dict(GET_MANY=[post_get_many_func]),
-                      exclude_columns = ['name'],
+                      #exclude_columns = ['birth_date'],
+                      include_columns = ['id','name','birth_date'],
                       collection_name='person'
                       )
 
