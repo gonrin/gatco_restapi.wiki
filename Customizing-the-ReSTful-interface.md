@@ -33,6 +33,17 @@ If your model has more than one primary key (one called id and one called userna
 ```
 manager.create_api(User, primary_key='username')
 ```
+or
+
+```
+manager.create_api(User,
+                      methods=['GET', 'POST', 'DELETE', 'PUT'],
+                      url_prefix='/api/v1',
+                      collection_name='user',
+                      primary_key='username'
+                      )
+```
+
 If you do this, Gatco-RestAPI will create URLs like /api/user/myusername instead of /api/user/137.
 
 ## Specifying which columns are provided in responses
