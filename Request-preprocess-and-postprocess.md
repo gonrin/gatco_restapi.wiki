@@ -138,7 +138,7 @@ def delete_single_preprocess(request=None, instance_id=None, Model=None, **kw):
     """
     pass
 
-def delete_postprocess(request=None, was_deleted=None, Model=None, headers=headers, **kw):
+def delete_postprocess(request=None, instance_id=None, was_deleted=None, Model=None, headers=headers, **kw):
     """Accepts argument, `was_deleted`, which represents whether the instance has been deleted.
     """
     pass
